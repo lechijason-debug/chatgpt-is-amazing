@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ChatGPT is Awesome</title>
+  <meta name="description" content="A small site celebrating why ChatGPT is awesome." />
+  <style>
+    :root{
+      --bg: #f7fbff; /* very light blue background */
+      --card: #ffffff; /* white card */
+      --muted:#6b7280;
+      --accent:#0f766e; /* teal-ish */
+      --accent-2:#0ea5a1;
+      --radius:16px;
+      --glass: rgba(255,255,255,0.7);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: linear-gradient(180deg,var(--bg),#ffffff 60%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+    .container{max-width:1000px;margin:0 auto}
+    header{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+    .logo{
+      width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(14,165,161,0.18)
+    }
+    h1{font-size:32px;margin:0}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+    .hero{
+      display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:center;margin-bottom:28px
+    }
+    .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 6px 30px rgba(15,23,42,0.06)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .feature{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(14,118,110,0.04),transparent);}
+    .cta{display:flex;flex-direction:column;gap:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{border:1px solid rgba(15,23,42,0.06);background:transparent;color:var(--accent)}
+    footer{margin-top:32px;text-align:center;color:var(--muted);font-size:14px}
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .features{grid-template-columns:1fr}
+      .logo{width:56px;height:56px}
+      h1{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">GPT</div>
+      <div>
+        <h1>ChatGPT is Awesome</h1>
+        <p class="lead">A tiny site that explains — simply — why ChatGPT is awesome. Light theme, minimal, easy to fork.</p>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h2>Why it's awesome</h2>
+        <p style="color:var(--muted)">ChatGPT helps people write, learn, build, and ideate faster. Here are a few highlights:</p>
+        <div class="features">
+          <div class="feature"><strong>Fast answers</strong><div style="color:var(--muted)">Useful responses in seconds.</div></div>
+          <div class="feature"><strong>Creative help</strong><div style="color:var(--muted)">Stories, code, brainstorming—it's handy.</div></div>
+          <div class="feature"><strong>Learning aid</strong><div style="color:var(--muted)">Explain tough topics simply.</div></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#try">Try a prompt</a>
+          <a class="btn btn-ghost" href="#about">About</a>
+        </div>
+      </div>
+
+      <aside class="card cta">
+        <h3 style="margin:0 0 8px 0">Get the site</h3>
+        <p style="margin:0;color:var(--muted)">Fork this repo, edit index.html, and publish on GitHub Pages.</p>
+        <div>
+          <a class="btn btn-primary" href="#" onclick="copyDemoRepo()">Copy repo commands</a>
+        </div>
+        <pre id="commands" style="display:none;background:#f3f4f6;padding:10px;border-radius:8px;margin-top:10px;color:#0f172a;white-space:pre-wrap"># create a new repo, add files, and push
+mkdir chatgpt-is-awesome
+cd chatgpt-is-awesome
+# copy this index.html into the folder
+git init
+git add index.html
+git commit -m "initial site"
+# create remote repo on GitHub and push (replace URL)
+git remote add origin https://github.com/USERNAME/chatgpt-is-awesome.git
+git branch -M main
+git push -u origin main
+
+# Enable GitHub Pages in the repo settings: build from main branch (or create gh-pages branch)
+</pre>
+      </aside>
+    </section>
+
+    <section class="card" id="about" style="margin-top:12px">
+      <h3>About this demo</h3>
+      <p style="color:var(--muted)">This page is intentionally simple so you can fork it and customize. Replace the hero text, add images, or connect a contact form.</p>
+    </section>
+
+    <footer>
+      Made with ❤️ — feel free to fork and personalize.
+    </footer>
+  </div>
+
+  <script>
+    function copyDemoRepo(){
+      const pre = document.getElementById('commands');
+      pre.style.display = pre.style.display === 'none' ? 'block' : 'none';
+      navigator.clipboard?.writeText(pre.textContent).catch(()=>{});
+    }
+  </script>
+
+  <!--
+    PUBLISHING INSTRUCTIONS (GitHub Pages)
+
+    1) Create a new repository on GitHub named `chatgpt-is-awesome` (or any name you like).
+    2) On your machine, create a folder and save this file as index.html inside that folder.
+         mkdir chatgpt-is-awesome
+         cd chatgpt-is-awesome
+         git init
+         git add index.html
+         git commit -m "Initial site"
+    3) Add your GitHub repo as remote and push:
+         git remote add origin https://github.com/<YOUR_USERNAME>/chatgpt-is-awesome.git
+         git branch -M main
+         git push -u origin main
+    4) On GitHub, go to the repository -> Settings -> Pages (or Settings -> Pages & Deployments) and set the source to the `main` branch and root ("/").
+       After a minute or two your site will be published at: https://<YOUR_USERNAME>.github.io/chatgpt-is-awesome/
+
+    ALTERNATIVE: create a `gh-pages` branch and push index.html there; then set Pages source to gh-pages branch.
+
+    NOTES:
+    - Make sure the file is named exactly `index.html` at the repo root.
+    - If you want a custom domain, add a CNAME file and configure DNS accordingly.
+  -->
+</body>
+</html>
